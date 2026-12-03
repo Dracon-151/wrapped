@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mil & Alexis • 2024–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="ambient-bg" class="ambient-bg"></div>
+
+  <main class="stage-wrapper">
+    <button id="desktop-prev" class="desktop-nav-btn" aria-label="Anterior">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <section id="story-container" class="story-container" data-theme="intro" aria-live="polite">
+      <!-- Formas geométricas que cambian por slide -->
+      <div class="geo-layer" aria-hidden="true">
+        <div class="geo geo-a"></div>
+        <div class="geo geo-b"></div>
+        <div class="geo geo-c"></div>
+      </div>
+
+      <!-- HUD superior -->
+      <header class="story-hud" id="story-hud">
+        <div class="progress-bars" id="progress-bars"></div>
+        <div class="hud-controls">
+          <div class="now-playing">
+            <div class="eq-bars" id="eq-bars">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="track-label" id="track-label">Nuestra canción</span>
+          </div>
+
+          <div class="hud-actions">
+            <button id="btn-pause" class="icon-btn" aria-label="Pausar">
+              <i id="icon-pause" class="fa-solid fa-pause"></i>
+            </button>
+            <button id="btn-mute" class="icon-btn" aria-label="Audio">
+              <i id="icon-mute" class="fa-solid fa-volume-high"></i>
+            </button>
+            <button id="btn-overview" class="pill-btn">Todo</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tap-zone tap-left" id="tap-left" aria-hidden="true"></div>
+      <div class="tap-zone tap-right" id="tap-right" aria-hidden="true"></div>
+
+      <div id="slides-viewport" class="slides-viewport"></div>
+    </section>
+
+    <button id="desktop-next" class="desktop-nav-btn" aria-label="Siguiente">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">Detalle</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <canvas id="share-canvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
